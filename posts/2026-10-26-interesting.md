@@ -5,7 +5,7 @@ category: thoughts
 topic: personal
 ---
 
-This past weekend, my partner ridiculed me for saying "interesting" all the
+This past weekend, my partner Abby ridiculed me for saying "interesting" all the
 time.
 
 "You need better adjectives," she said.

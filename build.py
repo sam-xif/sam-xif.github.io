@@ -43,6 +43,10 @@ TOC_DIV_RE = re.compile(rf'<div class="{TOC_CLASS}">(.*?)</div>', re.DOTALL)
 IMG_SRC_RE = re.compile(r'<img\b[^>]*?\bsrc="([^"]+)"')
 # "Read more" shows up to this many same-topic posts, plus one from another topic.
 READ_MORE_SAME_TOPIC = 3
+# The homepage's "Newest Posts" list, filled in between these markers on each build.
+HOME_PAGE = ROOT / "index.html"
+NEWEST_POSTS_COUNT = 5
+NEWEST_POSTS_RE = re.compile(r"(<!-- NEWEST_POSTS_START[^>]*-->)(.*?)(\n[ \t]*<!-- NEWEST_POSTS_END -->)", re.DOTALL)
 
 # Custom visualizations in widgets/, keyed by the fenced-block language that triggers them.
 WIDGETS = {
@@ -524,6 +528,23 @@ def render_index_html(posts: list) -> str:
     return INDEX_TEMPLATE.replace("{{POST_LIST}}", post_list)
 
 
+def update_home_newest_posts(posts: list):
+    """Rewrite the newest-posts list on the homepage (which is otherwise hand-written)."""
+    html = HOME_PAGE.read_text(encoding="utf-8")
+    items = "".join(
+        f'\n                    <li><a href="blog/topics/{p.topic}/{p.slug}.html">{p.title}</a>'
+        f' <time class="newest-post-date" datetime="{p.date.isoformat()}">{format_date(p.date)}</time></li>'
+        for p in posts[:NEWEST_POSTS_COUNT]
+    )
+    block = f"\n                <ul>{items}\n                </ul>"
+    new_html, count = NEWEST_POSTS_RE.subn(lambda m: m.group(1) + block + m.group(3), html)
+    if count != 1:
+        print("  Warning: newest-posts markers not found in index.html", file=sys.stderr)
+        return
+    HOME_PAGE.write_text(new_html, encoding="utf-8")
+    print(f"  Updated: {HOME_PAGE.relative_to(ROOT)} (newest posts)")
+
+
 def render_topic_html(topic: str, posts: list) -> str:
     label = TOPIC_LABELS[topic]
     other_topics = []
@@ -664,6 +685,8 @@ def main():
     index_path = BLOG_DIR / "index.html"
     index_path.write_text(render_index_html(published_posts), encoding="utf-8")
     print(f"  Built: {index_path.relative_to(ROOT)} ({len(published_posts)} post(s))")
+
+    update_home_newest_posts(published_posts)
 
     for topic in TOPICS:
         topic_dir = TOPICS_DIR / topic
