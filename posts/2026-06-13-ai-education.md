@@ -24,8 +24,8 @@ to be viable. The negative feedback loop detailed in the
 [Citrini report](https://www.citriniresearch.com/p/2028gic) comes to life.
 
 My tune may seem to have changed since my first blog post,
-["AI won't come for your job yet, and that's bad."](/blog/topics/tech/2026-03-31-ai-stall.html)
-It has. After thinking on the implications of unleashing AI on young people, and
+["AI won't come for your job yet, and that's bad."](/blog/ai-stall.html) It has.
+After thinking on the implications of unleashing AI on young people, and
 [reading](https://www.nytimes.com/2026/05/17/opinion/chatgpt-ai-college-school-graduation.html)
 [several](https://www.nytimes.com/2026/05/18/opinion/ai-boo-commencement-speeches.html)
 [articles](https://www.nytimes.com/2026/01/30/opinion/ai-social-skills-relationships.html)
@@ -183,10 +183,10 @@ contain a straggling "make it sound like an average ninth-grader" prompting
 trick that the students probably learned from TikTok. Liz has had students lie
 to her about their use of AI as well. Frankly, this is not too surprising. The
 current incentive structure engenders a
-[transactionality](/blog/topics/philosophy/2026-04-20-different-way-part-1.html)
-of education. Students are incentivized to submit work that takes a minimal
-amount of effort and gets a grade that is reasonable.[]^(Not all students do this, of course) AI has enabled
-students to submit work of decent quality with almost zero effort.
+[transactionality](/blog/different-way-part-1.html) of education. Students are
+incentivized to submit work that takes a minimal amount of effort and gets a
+grade that is reasonable.[]^(Not all students do this, of course) AI has enabled students to submit work of
+decent quality with almost zero effort.
 
 I interviewed my partner, Abby, who has been in a physician assistant program
 for the last 18 months, about how AI affects her education. She noted that while

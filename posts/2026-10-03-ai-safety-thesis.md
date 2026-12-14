@@ -45,9 +45,9 @@ understandable. I was in a conversation recently with someone who essentially
 abstracted the concern away from themselves, believing that the current
 administration's dialogue with the big tech elite provides enough reassurance.
 
-Even I previously [espoused](2026-03-31-ai-stall.html) the view that the AI boom
-could end up being more of a bust due to questionable return on investment. I
-still think this is possible. Anthropic reportedly
+Even I previously [espoused](ai-stall.html) the view that the AI boom could end
+up being more of a bust due to questionable return on investment. I still think
+this is possible. Anthropic reportedly
 [filed for IPO](https://www.reddit.com/r/Anthropic/comments/1wvqd07/anthropics_figures_for_the_ipo/)
 with staggeringly high operating loss numbers. The company's $2T valuation,
 however, essentially prices in an intelligence explosion where ASI takes over

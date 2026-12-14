@@ -7,10 +7,10 @@ topic: devlog
 audience: "Computer scientists with some formal methods expertise"
 ---
 
-In the [original post](2026-09-26-ruby-lean.html), I introduced `ruby-lean`, an
-executable semantics of Ruby in Lean, with an associated type system and type
-soundness proof. This post is the technical appendix that offers a deeper view
-into how the semantics, type system, and soundness result are modeled and
+In the [original post](ruby-lean.html), I introduced `ruby-lean`, an executable
+semantics of Ruby in Lean, with an associated type system and type soundness
+proof. This post is the technical appendix that offers a deeper view into how
+the semantics, type system, and soundness result are modeled and
 operationalized.
 
 The content here assumes a familiarity with formal semantics, type theory, and
@@ -49,12 +49,12 @@ LLM agents handily set up the Ruby toolchain, scaffolded out a desugarer, and
 walked me through important design decisions. In this phase, I established the
 `difftest` differential testing harness, with its first mode, `--sut desugar`.
 As shown in the
-[pipeline diagram](2026-09-26-ruby-lean.html#ruby-lean-and-its-type-validator)
-in the original post, the desugarer is a part of the trusted computing base
-(TCB), so we need to convince ourselves that it does not change program
-behavior. This is where I worked with the agents to establish a baseline
-conformance suite derived from the CRuby implementation's own suite of sanity
-checks: [bootstraptest](https://github.com/ruby/ruby/tree/master/bootstraptest).
+[pipeline diagram](ruby-lean.html#ruby-lean-and-its-type-validator) in the
+original post, the desugarer is a part of the trusted computing base (TCB), so
+we need to convince ourselves that it does not change program behavior. This is
+where I worked with the agents to establish a baseline conformance suite derived
+from the CRuby implementation's own suite of sanity checks:
+[bootstraptest](https://github.com/ruby/ruby/tree/master/bootstraptest).
 
 Here's an example Ruby program that exercises several of the key desugaring
 rules, and its desugared counterpart:
@@ -185,7 +185,7 @@ this has not yet been implemented. Tier 3 contains AI-generated complex Ruby
 programs. This test suite has led to the discovery of several discrepancies over
 the growth of the semantics, including one found very recently that has not yet
 been patched, discussed in
-["Why should I trust this?"](2026-09-26-ruby-lean.html#why-should-i-trust-this).
+["Why should I trust this?"](ruby-lean.html#why-should-i-trust-this).
 
 ### Phases 3–5: type system and soundness proof
 
