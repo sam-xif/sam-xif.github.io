@@ -7,12 +7,12 @@
     <link>https://samx.io/blog/</link>
     <description>Blog by Sam Xifaras</description>
     <language>en</language>
-    <lastBuildDate>Thu, 12 Nov 2026 02:44:30 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 03:26:48 +0000</lastBuildDate>
     <atom:link href="https://samx.io/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>On "interesting"</title>
-      <link>https://samx.io/blog/topics/personal/2026-10-26-interesting.html</link>
-      <guid isPermaLink="true">https://samx.io/blog/topics/personal/2026-10-26-interesting.html</guid>
+      <link>https://samx.io/blog/interesting.html</link>
+      <guid isPermaLink="false">https://samx.io/blog/topics/personal/2026-10-26-interesting.html</guid>
       <pubDate>Mon, 26 Oct 2026 00:00:00 +0000</pubDate>
       <description><![CDATA[On "interesting"]]></description>
       <content:encoded><![CDATA[<p>This past weekend, my partner Abby ridiculed me for saying "interesting" all the
@@ -27,8 +27,8 @@ and writing. If you see any rogue uses slip in, feel free to call me on it.</p>]
     </item>
     <item>
       <title>What's happening to software engineers?</title>
-      <link>https://samx.io/blog/topics/tech/2026-10-10-sw-eng.html</link>
-      <guid isPermaLink="true">https://samx.io/blog/topics/tech/2026-10-10-sw-eng.html</guid>
+      <link>https://samx.io/blog/sw-eng.html</link>
+      <guid isPermaLink="false">https://samx.io/blog/topics/tech/2026-10-10-sw-eng.html</guid>
       <pubDate>Sat, 10 Oct 2026 00:00:00 +0000</pubDate>
       <description><![CDATA[The timeline to automation]]></description>
       <content:encoded><![CDATA[<p><em>I'm trying something new: posting looser, less edited streams of thought so I
@@ -63,12 +63,12 @@ the job well in a variety of situations. Perhaps the case is different in
 industries across the economy, but in software, I have found that both of these
 criteria are satisfied, depending on the quality of the task definition.</p>
 <p>As I recently wrote about in my
-<a href="/blog/topics/devlog/2026-09-26-ruby-lean.html">announcement of <code>ruby-lean</code></a>, I
-ended up having to scrap many thousands of tokens' worth of development work
-several times. However, I was able to get the agents to perform really well when
-I imposed a rigid structure of how trustworthy progress can be made. And
-throughout the entire project, agents have performed far better than me at
-writing Lean proofs that check and conform to the rules I impose.</p>
+<a href="/blog/ruby-lean.html">announcement of <code>ruby-lean</code></a>, I ended up having to scrap
+many thousands of tokens' worth of development work several times. However, I
+was able to get the agents to perform really well when I imposed a rigid
+structure of how trustworthy progress can be made. And throughout the entire
+project, agents have performed far better than me at writing Lean proofs that
+check and conform to the rules I impose.</p>
 <p>So, in pure software domains like
 <a href="https://github.com/sam-xif/ruby-lean"><code>ruby-lean</code></a>, at least, I have been able
 to unlock superhuman progress. This extends to my day job at Stripe as well.
@@ -141,14 +141,13 @@ note: 2029-06 | all | Near zero by 2030 | By 2030, demand at every level is clos
 </code></pre>
 <p>A few things could invalidate this theory. First, AI capability improvement
 could plateau, though I find this unlikely. Second, harkening back to my
-<a href="2026-03-31-ai-stall.html">first blog post</a>, AI could get more expensive as
-capital infused into effective inference subsidies dries up, growth in AI output
-<em>quality</em> could also stall due to thinning R&amp;D budgets, or growth in inference
-speed/compute availability could stall. Finally, I think the most
-underappreciated risk is macro risk. COVID-19 demonstrated how quickly and
-easily our supply chain can be shocked. The Iran war continues to keep energy
-prices in flux. A larger-scale global conflict could put a pause on advanced AI
-development indefinitely.</p>
+<a href="ai-stall.html">first blog post</a>, AI could get more expensive as capital infused
+into effective inference subsidies dries up, growth in AI output <em>quality</em> could
+also stall due to thinning R&amp;D budgets, or growth in inference speed/compute
+availability could stall. Finally, I think the most underappreciated risk is
+macro risk. COVID-19 demonstrated how quickly and easily our supply chain can be
+shocked. The Iran war continues to keep energy prices in flux. A larger-scale
+global conflict could put a pause on advanced AI development indefinitely.</p>
 <p>But at that point, we have way bigger things to worry about than the job market
 for software engineers...</p>
 <h2 id="what-does-this-mean-for-the-softwaresaas-economy">What does this mean for the software/SaaS economy?</h2>
@@ -224,8 +223,8 @@ feel that the writing is already on the wall.</p>
     </item>
     <item>
       <title>ruby-lean: A Ruby semantics with a type soundness proof</title>
-      <link>https://samx.io/blog/topics/devlog/2026-09-26-ruby-lean.html</link>
-      <guid isPermaLink="true">https://samx.io/blog/topics/devlog/2026-09-26-ruby-lean.html</guid>
+      <link>https://samx.io/blog/ruby-lean.html</link>
+      <guid isPermaLink="false">https://samx.io/blog/topics/devlog/2026-09-26-ruby-lean.html</guid>
       <pubDate>Sat, 26 Sep 2026 00:00:00 +0000</pubDate>
       <description><![CDATA[A significant leap forward in AI-accelerated formal verification]]></description>
       <content:encoded><![CDATA[<p><strong>Bottom line up front:</strong> <em>I, with heavy augmentation from LLMs, have built an
@@ -239,8 +238,8 @@ AI, via its ability to work with proof assistants, has the potential to
 revolutionize how we manage the correctness of software.</em></p>
 <p>Check out the <code>ruby-lean</code> <a href="/ruby-lean">playground</a> and see it in action. For the
 technically inclined, see the
-<a href="2026-09-26-ruby-lean-technical-appendix.html">Technical Appendix</a>. View the
-source code on <a href="https://github.com/sam-xif/ruby-lean">GitHub</a>.</p>
+<a href="ruby-lean-technical-appendix.html">Technical Appendix</a>. View the source code on
+<a href="https://github.com/sam-xif/ruby-lean">GitHub</a>.</p>
 
 <hr />
 <h2 id="introduction-semantics-done-quick">Introduction: "Semantics Done Quick"</h2>
@@ -405,7 +404,7 @@ example Ruby programs. Play around with it!</p>
 <p>My semantics is validated against Ruby by differential testing. I have
 implemented a multi-pronged conformance suite, where each prong generates test
 cases with a different methodology. This is explained in more detail in the
-<a href="2026-09-26-ruby-lean-technical-appendix.html#phase-2-the-semantics">Technical Appendix</a>.</p>
+<a href="ruby-lean-technical-appendix.html#phase-2-the-semantics">Technical Appendix</a>.</p>
 <p>If you have doubts, see for yourself: I have released a <a href="/ruby-lean">playground</a>
 where you can run Ruby code in original Ruby alongside the Lean semantics, via
 compiled artifacts in WebAssembly. The
@@ -433,7 +432,7 @@ note of it here.</p>
 <a href="https://www.lesswrong.com/posts/rhAPh3YzhPoBNpgHg/lies-damned-lies-and-proofs-formal-methods-are-not-slopless">proof-slop</a>
 by carefully auditing the end-to-end theorem statement. This theorem, given in
 the
-<a href="2026-09-26-ruby-lean-technical-appendix.html#end-to-end-soundness-theorem">Technical Appendix</a>,
+<a href="ruby-lean-technical-appendix.html#end-to-end-soundness-theorem">Technical Appendix</a>,
 is an easy-to-interpret statement that directly relates the validator to the
 stuck-freedom property.</p>
 <p>The Lean kernel still has to be trusted, and soundness bugs in it have been
@@ -604,21 +603,21 @@ comments as well.</p>
         <li id="tooltip-def-3">In the "syntactic sugar" sense. Most programming languages can be projected to simpler subsets of themselves. The notion of "desugaring" was advocated by Krishnamurthi, Lerner, and Elberty in <a href="https://par.nsf.gov/servlets/purl/10124984"><i>The Next 700 Semantics: A Research Challenge</i></a>. <a class="tooltip-back" href="#tooltip-ref-3">↩</a></li>
         <li id="tooltip-def-4">I find this especially amusing because I, too, wished to do this for my master's thesis with Pete Manolios, but we eventually steered away from the idea on the premise that it would be too much of a lift without much practical value. We settled on <a href="https://samx.io/papers/thesis.pdf">finding bugs in Python programs with fuzzing informed by their type annotations instead</a>. <a class="tooltip-back" href="#tooltip-ref-4">↩</a></li>
         <li id="tooltip-def-5">I could be completely wrong here. I invite those who know much more than I do in the field of programming languages to confirm or deny. <a class="tooltip-back" href="#tooltip-ref-5">↩</a></li>
-        <li id="tooltip-def-6">The lemma is <code>run_pushK</code> in the <a href="2026-09-26-ruby-lean-technical-appendix.html#lemmata">Technical Appendix</a>, and it reads: running the current machine state under continuation stack K is the same as running the machine state under an <i>empty</i> continuation stack until it produces an answer, then delivering that answer to continuation stack K and continuing the run. <a class="tooltip-back" href="#tooltip-ref-6">↩</a></li>
+        <li id="tooltip-def-6">The lemma is <code>run_pushK</code> in the <a href="ruby-lean-technical-appendix.html#lemmata">Technical Appendix</a>, and it reads: running the current machine state under continuation stack K is the same as running the machine state under an <i>empty</i> continuation stack until it produces an answer, then delivering that answer to continuation stack K and continuing the run. <a class="tooltip-back" href="#tooltip-ref-6">↩</a></li>
         <li id="tooltip-def-7">The other concern, proving conformance of the implementation to the semantics, can be handled separately, with a clean interface between them. <a class="tooltip-back" href="#tooltip-ref-7">↩</a></li>
     </ol>
 </section>]]></content:encoded>
     </item>
     <item>
       <title>ruby-lean Technical Appendix</title>
-      <link>https://samx.io/blog/topics/devlog/2026-09-26-ruby-lean-technical-appendix.html</link>
-      <guid isPermaLink="true">https://samx.io/blog/topics/devlog/2026-09-26-ruby-lean-technical-appendix.html</guid>
+      <link>https://samx.io/blog/ruby-lean-technical-appendix.html</link>
+      <guid isPermaLink="false">https://samx.io/blog/topics/devlog/2026-09-26-ruby-lean-technical-appendix.html</guid>
       <pubDate>Sat, 26 Sep 2026 00:00:00 +0000</pubDate>
       <description><![CDATA[Appendix of technical notes from the ruby-lean project]]></description>
-      <content:encoded><![CDATA[<p>In the <a href="2026-09-26-ruby-lean.html">original post</a>, I introduced <code>ruby-lean</code>, an
-executable semantics of Ruby in Lean, with an associated type system and type
-soundness proof. This post is the technical appendix that offers a deeper view
-into how the semantics, type system, and soundness result are modeled and
+      <content:encoded><![CDATA[<p>In the <a href="ruby-lean.html">original post</a>, I introduced <code>ruby-lean</code>, an executable
+semantics of Ruby in Lean, with an associated type system and type soundness
+proof. This post is the technical appendix that offers a deeper view into how
+the semantics, type system, and soundness result are modeled and
 operationalized.</p>
 <p>The content here assumes a familiarity with formal semantics, type theory, and
 the notation with which these results are typically presented in academic papers
@@ -650,12 +649,12 @@ outcome.</p>
 walked me through important design decisions. In this phase, I established the
 <code>difftest</code> differential testing harness, with its first mode, <code>--sut desugar</code>.
 As shown in the
-<a href="2026-09-26-ruby-lean.html#ruby-lean-and-its-type-validator">pipeline diagram</a>
-in the original post, the desugarer is a part of the trusted computing base
-(TCB), so we need to convince ourselves that it does not change program
-behavior. This is where I worked with the agents to establish a baseline
-conformance suite derived from the CRuby implementation's own suite of sanity
-checks: <a href="https://github.com/ruby/ruby/tree/master/bootstraptest">bootstraptest</a>.</p>
+<a href="ruby-lean.html#ruby-lean-and-its-type-validator">pipeline diagram</a> in the
+original post, the desugarer is a part of the trusted computing base (TCB), so
+we need to convince ourselves that it does not change program behavior. This is
+where I worked with the agents to establish a baseline conformance suite derived
+from the CRuby implementation's own suite of sanity checks:
+<a href="https://github.com/ruby/ruby/tree/master/bootstraptest">bootstraptest</a>.</p>
 <p>Here's an example Ruby program that exercises several of the key desugaring
 rules, and its desugared counterpart:</p>
 <details class="accordion">
@@ -774,7 +773,7 @@ this has not yet been implemented. Tier 3 contains AI-generated complex Ruby
 programs. This test suite has led to the discovery of several discrepancies over
 the growth of the semantics, including one found very recently that has not yet
 been patched, discussed in
-<a href="2026-09-26-ruby-lean.html#why-should-i-trust-this">"Why should I trust this?"</a>.</p>
+<a href="ruby-lean.html#why-should-i-trust-this">"Why should I trust this?"</a>.</p>
 <h3 id="phases-35-type-system-and-soundness-proof">Phases 3–5: type system and soundness proof</h3>
 <p>This phase was where both the agents and I met difficulty. As noted above, I
 went through three phases when trying to build a type system and prove soundness
@@ -1497,8 +1496,8 @@ is a representation of what comes next in a program. <a class="tooltip-back" hre
     </item>
     <item>
       <title>Benediction</title>
-      <link>https://samx.io/blog/topics/personal/2026-06-13-benediction.html</link>
-      <guid isPermaLink="true">https://samx.io/blog/topics/personal/2026-06-13-benediction.html</guid>
+      <link>https://samx.io/blog/benediction.html</link>
+      <guid isPermaLink="false">https://samx.io/blog/topics/personal/2026-06-13-benediction.html</guid>
       <pubDate>Sat, 13 Jun 2026 00:00:00 +0000</pubDate>
       <description><![CDATA[Benediction]]></description>
       <content:encoded><![CDATA[<p>Today is a new day.</p>
@@ -1515,8 +1514,8 @@ is a representation of what comes next in a program. <a class="tooltip-back" hre
     </item>
     <item>
       <title>Education in a post-AI world</title>
-      <link>https://samx.io/blog/topics/philosophy/2026-06-13-ai-education.html</link>
-      <guid isPermaLink="true">https://samx.io/blog/topics/philosophy/2026-06-13-ai-education.html</guid>
+      <link>https://samx.io/blog/ai-education.html</link>
+      <guid isPermaLink="false">https://samx.io/blog/topics/philosophy/2026-06-13-ai-education.html</guid>
       <pubDate>Sat, 13 Jun 2026 00:00:00 +0000</pubDate>
       <description><![CDATA[How we need to rethink the basic assumptions underlying our society]]></description>
       <content:encoded><![CDATA[<p><a href="https://mrinank.substack.com/p/why-i-left-anthropic">"The world is in peril."</a>
@@ -1534,8 +1533,8 @@ manner of businesses that feed off of knowledge workers' disposable income cease
 to be viable. The negative feedback loop detailed in the
 <a href="https://www.citriniresearch.com/p/2028gic">Citrini report</a> comes to life.</p>
 <p>My tune may seem to have changed since my first blog post,
-<a href="/blog/topics/tech/2026-03-31-ai-stall.html">"AI won't come for your job yet, and that's bad."</a>
-It has. After thinking on the implications of unleashing AI on young people, and
+<a href="/blog/ai-stall.html">"AI won't come for your job yet, and that's bad."</a> It has.
+After thinking on the implications of unleashing AI on young people, and
 <a href="https://www.nytimes.com/2026/05/17/opinion/chatgpt-ai-college-school-graduation.html">reading</a>
 <a href="https://www.nytimes.com/2026/05/18/opinion/ai-boo-commencement-speeches.html">several</a>
 <a href="https://www.nytimes.com/2026/01/30/opinion/ai-social-skills-relationships.html">articles</a>
@@ -1675,10 +1674,10 @@ contain a straggling "make it sound like an average ninth-grader" prompting
 trick that the students probably learned from TikTok. Liz has had students lie
 to her about their use of AI as well. Frankly, this is not too surprising. The
 current incentive structure engenders a
-<a href="/blog/topics/philosophy/2026-04-20-different-way-part-1.html">transactionality</a>
-of education. Students are incentivized to submit work that takes a minimal
-amount of effort and gets a grade that is reasonable.<a class="tooltip" data-tip="Not all students do this, of course" href="#tooltip-def-6" id="tooltip-ref-6"><sup>6</sup></a> AI has enabled
-students to submit work of decent quality with almost zero effort.</p>
+<a href="/blog/different-way-part-1.html">transactionality</a> of education. Students are
+incentivized to submit work that takes a minimal amount of effort and gets a
+grade that is reasonable.<a class="tooltip" data-tip="Not all students do this, of course" href="#tooltip-def-6" id="tooltip-ref-6"><sup>6</sup></a> AI has enabled students to submit work of
+decent quality with almost zero effort.</p>
 <p>I interviewed my partner, Abby, who has been in a physician assistant program
 for the last 18 months, about how AI affects her education. She noted that while
 many of her teachers seem to not use AI, some teachers lean on it heavily to
@@ -2105,8 +2104,8 @@ https://substack.com/@existentialespresso/note/c-269351530?r=863mlw&utm_source=n
     </item>
     <item>
       <title>Personal reflection on "East of Eden"</title>
-      <link>https://samx.io/blog/topics/personal/2026-05-28-east-of-eden-reflection.html</link>
-      <guid isPermaLink="true">https://samx.io/blog/topics/personal/2026-05-28-east-of-eden-reflection.html</guid>
+      <link>https://samx.io/blog/east-of-eden-reflection.html</link>
+      <guid isPermaLink="false">https://samx.io/blog/topics/personal/2026-05-28-east-of-eden-reflection.html</guid>
       <pubDate>Thu, 28 May 2026 00:00:00 +0000</pubDate>
       <description><![CDATA[My thoughts after recently finishing this book]]></description>
       <content:encoded><![CDATA[<p>I recently finished reading "East of Eden" by John Steinbeck. What an amazing
@@ -2195,8 +2194,8 @@ Steinbeck's work.</p>
     </item>
     <item>
       <title>Against transactional thinking (and a parable)</title>
-      <link>https://samx.io/blog/topics/philosophy/2026-04-20-different-way-part-1.html</link>
-      <guid isPermaLink="true">https://samx.io/blog/topics/philosophy/2026-04-20-different-way-part-1.html</guid>
+      <link>https://samx.io/blog/different-way-part-1.html</link>
+      <guid isPermaLink="false">https://samx.io/blog/topics/philosophy/2026-04-20-different-way-part-1.html</guid>
       <pubDate>Mon, 20 Apr 2026 00:00:00 +0000</pubDate>
       <description><![CDATA[Life doesn't have to be zero-sum. Part one of many.]]></description>
       <content:encoded><![CDATA[<p>The week of April 5th, which was a couple weeks ago now, was Eastern Orthodox
@@ -2308,11 +2307,11 @@ humanity and their concern for the welfare of their fellow human beings.</p>
 <p>Our economy is the new Tower. And the latest tier of the tower is nearly
 complete, in the form of artificial intelligence. AI has the potential to
 manifest immense good, and this is the version of the future I hope to push for
-and will continue to argue for <a href="./2026-03-31-ai-stall.html">in my writings</a>.
-However, if additional tiers of the tower continue to be built, we may invite
-the wrath of God (perhaps in the form of the dreaded AI takeover…) who wants us
-to be proud <em>individuals</em> rather than conformers to the pursuit of a
-single-minded (and absent-minded) goal.</p>
+and will continue to argue for <a href="ai-stall.html">in my writings</a>. However, if
+additional tiers of the tower continue to be built, we may invite the wrath of
+God (perhaps in the form of the dreaded AI takeover…) who wants us to be proud
+<em>individuals</em> rather than conformers to the pursuit of a single-minded (and
+absent-minded) goal.</p>
 <p>In the New Testament, Jesus also recognizes the perverseness of having money as
 the fabric of society. A classic example of this can be found in all four
 canonical gospels: Jesus' entry into the temple and subsequent outrage at those
@@ -2444,8 +2443,8 @@ said, “I will never forget the man in the third house.”</p>
     </item>
     <item>
       <title>Quitting caffeine, limiting alcohol, and maintaining a single thread of consciousness</title>
-      <link>https://samx.io/blog/topics/personal/2026-04-01-detox.html</link>
-      <guid isPermaLink="true">https://samx.io/blog/topics/personal/2026-04-01-detox.html</guid>
+      <link>https://samx.io/blog/detox.html</link>
+      <guid isPermaLink="false">https://samx.io/blog/topics/personal/2026-04-01-detox.html</guid>
       <pubDate>Wed, 01 Apr 2026 00:00:00 +0000</pubDate>
       <description><![CDATA[Quick reflections on self-deprivation of common psychoactive substances]]></description>
       <content:encoded><![CDATA[<p>Happy April Fools Day! This post isn't a joke, though.</p>
@@ -2482,8 +2481,8 @@ moderation). This is just what works for me.</p>
     </item>
     <item>
       <title>AI won't come for your job yet, and that's bad</title>
-      <link>https://samx.io/blog/topics/tech/2026-03-31-ai-stall.html</link>
-      <guid isPermaLink="true">https://samx.io/blog/topics/tech/2026-03-31-ai-stall.html</guid>
+      <link>https://samx.io/blog/ai-stall.html</link>
+      <guid isPermaLink="false">https://samx.io/blog/topics/tech/2026-03-31-ai-stall.html</guid>
       <pubDate>Tue, 31 Mar 2026 00:00:00 +0000</pubDate>
       <description><![CDATA[What macro risk, inference subsidies, and questionable ROI imply about future AI adoption patterns, and how we can change that]]></description>
       <content:encoded><![CDATA[<p><strong>Bottom line up front:</strong> <i>I suspect that we will see an eyewatering spike in
@@ -2939,8 +2938,8 @@ explore an in-person meeting!</p>
     </item>
     <item>
       <title>Hello, World!</title>
-      <link>https://samx.io/blog/topics/personal/2026-03-21-hello-world.html</link>
-      <guid isPermaLink="true">https://samx.io/blog/topics/personal/2026-03-21-hello-world.html</guid>
+      <link>https://samx.io/blog/hello-world.html</link>
+      <guid isPermaLink="false">https://samx.io/blog/topics/personal/2026-03-21-hello-world.html</guid>
       <pubDate>Sat, 21 Mar 2026 00:00:00 +0000</pubDate>
       <description><![CDATA[An introductory post on why I'm starting a blog and what to expect]]></description>
       <content:encoded><![CDATA[<h2 id="why-a-blog">Why a Blog?</h2>

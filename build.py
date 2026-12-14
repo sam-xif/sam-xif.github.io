@@ -33,6 +33,8 @@ TOPICS_DIR = BLOG_DIR / "topics"
 POSTS_LIST = POSTS_DIR / "posts.txt"
 
 TOPICS = ["tech", "devlog", "philosophy", "personal"]
+# Posts are served at blog/<short slug>.html: the file name minus its leading date.
+DATE_PREFIX_RE = re.compile(r"^\d{4}-\d{2}-\d{2}-")
 TOPIC_LABELS = {"tech": "Tech", "devlog": "DevLog", "philosophy": "Philosophy", "personal": "Personal"}
 DEFAULT_TOPIC = "personal"
 HEADING_ANCHOR_CLASS = "heading-anchor"
@@ -50,10 +52,10 @@ NEWEST_POSTS_RE = re.compile(r"(<!-- NEWEST_POSTS_START[^>]*-->)(.*?)(\n[ \t]*<!
 
 # Custom visualizations in widgets/, keyed by the fenced-block language that triggers them.
 WIDGETS = {
-    "mermaid": ['\n    <script src="../../../widgets/diagrams.js"></script>'],
+    "mermaid": ['\n    <script src="../widgets/diagrams.js"></script>'],
     "wavechart": [
-        '\n    <link rel="stylesheet" href="../../../widgets/wavechart.css">',
-        '\n    <script src="../../../widgets/wavechart.js"></script>',
+        '\n    <link rel="stylesheet" href="../widgets/wavechart.css">',
+        '\n    <script src="../widgets/wavechart.js"></script>',
     ],
 }
 
@@ -65,24 +67,24 @@ POST_TEMPLATE = """\
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{POST_TITLE}} - Sam Xifaras</title>{{PREVIEW_META}}
-    <link rel="stylesheet" href="../../../styles.css">
-    <link rel="preload" href="../../../fonts/playfair-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="../../../fonts/playfair-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../../../blog.css">
-    <script src="../../../theme.js"></script>
-    <script src="../../../anchors.js"></script>
-    <script src="../../../analytics.js"></script>{{EXTRA_SCRIPTS}}
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="preload" href="../fonts/playfair-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../fonts/playfair-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../blog.css">
+    <script src="../theme.js"></script>
+    <script src="../anchors.js"></script>
+    <script src="../analytics.js"></script>{{EXTRA_SCRIPTS}}
 </head>
 <body>
     <main>
         <div class="container">
-            <a href="../../../feed.xml" class="rss-corner" title="RSS Feed" aria-label="RSS Feed"><img src="../../../rssicon.svg" width="24" height="24" alt="RSS Feed"></a>
+            <a href="../feed.xml" class="rss-corner" title="RSS Feed" aria-label="RSS Feed"><img src="../rssicon.svg" width="24" height="24" alt="RSS Feed"></a>
             <nav class="blog-nav">
-                <a href="../../../index.html">Home</a>
+                <a href="../index.html">Home</a>
                 <span class="blog-nav-sep">/</span>
-                <a href="../../index.html">Blog</a>
+                <a href="index.html">Blog</a>
                 <span class="blog-nav-sep">/</span>
-                <a href="index.html">{{TOPIC_LABEL}}</a>
+                <a href="topics/{{TOPIC_SLUG}}/index.html">{{TOPIC_LABEL}}</a>
             </nav>
             <div class="theme-switcher">
                 <button class="theme-btn" data-theme="normal">Normal</button>
@@ -93,7 +95,7 @@ POST_TEMPLATE = """\
                 <header class="post-header">
                     <h1>{{POST_TITLE}}</h1>
                     <div class="post-byline">
-                        <a class="author-badge" href="../../../index.html" rel="author"><img src="../../../blog_assets/author-avatar.jpg" width="24" height="24" alt="">Sam Xifaras</a>
+                        <a class="author-badge" href="../index.html" rel="author"><img src="../blog_assets/author-avatar.jpg" width="24" height="24" alt="">Sam Xifaras</a>
                         <time class="post-date" datetime="{{POST_DATE_ISO}}">{{POST_DATE_DISPLAY}}</time>
                     </div>{{POST_AUDIENCE}}
                 </header>
@@ -254,7 +256,8 @@ REDIRECT_TEMPLATE = """\
 <head>
     <meta charset="UTF-8">
     <title>{{POST_TITLE}} - Sam Xifaras</title>
-    <link rel="canonical" href="{{NEW_URL}}">
+    <link rel="canonical" href="{{CANONICAL_URL}}">
+    <script>location.replace("{{NEW_URL}}" + location.search + location.hash);</script>
     <meta http-equiv="refresh" content="0; url={{NEW_URL}}">
 </head>
 <body>
@@ -274,6 +277,11 @@ class PostData:
     topic: str = DEFAULT_TOPIC
     audience: str = ""
     image: str = ""
+
+    @property
+    def short_slug(self) -> str:
+        """The post's URL name: posts/2026-09-26-ruby-lean.md is served at blog/ruby-lean.html."""
+        return DATE_PREFIX_RE.sub("", self.slug)
 
 
 def format_date(d: datetime.date) -> str:
@@ -390,7 +398,7 @@ def render_audience_html(audience: str) -> str:
 
 
 def post_url(post: PostData) -> str:
-    return f"{BASE_URL}/blog/topics/{post.topic}/{post.slug}.html"
+    return f"{BASE_URL}/blog/{post.short_slug}.html"
 
 
 def image_site_path(post: PostData) -> str:
@@ -401,7 +409,7 @@ def image_site_path(post: PostData) -> str:
     """
     image = post.image
     if image and not image.startswith("/") and not re.match(r"[a-z]+:", image):
-        image = f"/blog/topics/{post.topic}/{image}"
+        image = f"/blog/{image}"
     return image
 
 
@@ -445,11 +453,11 @@ def render_read_more_html(post: PostData, published: list) -> str:
     picks = pick_read_more(post, published)
     if not picks:
         return ""
-    # Post pages live in blog/topics/<topic>/, alongside the topic index.
+    # Post pages live directly in blog/, alongside the blog index.
     entries = render_post_listing_entries(
         picks,
-        post_url_fn=lambda p: f"{p.slug}.html" if p.topic == post.topic else f"../{p.topic}/{p.slug}.html",
-        topic_url_fn=lambda t: "index.html" if t == post.topic else f"../{t}/index.html",
+        post_url_fn=lambda p: f"{p.short_slug}.html",
+        topic_url_fn=lambda t: f"topics/{t}/index.html",
     )
     return (
         '\n            <section class="read-more">'
@@ -477,6 +485,7 @@ def render_post_html(post: PostData, published: list) -> str:
         .replace("{{POST_DATE_DISPLAY}}", format_date(post.date))
         .replace("{{POST_AUDIENCE}}", render_audience_html(post.audience))
         .replace("{{TOPIC_LABEL}}", TOPIC_LABELS.get(post.topic, post.topic))
+        .replace("{{TOPIC_SLUG}}", post.topic)
         .replace("{{POST_BODY}}", post.html_body)
     )
 
@@ -522,7 +531,7 @@ def render_post_listing_entries(posts: list, post_url_fn, topic_url_fn) -> str:
 def render_index_html(posts: list) -> str:
     post_list = render_post_listing_entries(
         posts,
-        post_url_fn=lambda p: f"topics/{p.topic}/{p.slug}.html",
+        post_url_fn=lambda p: f"{p.short_slug}.html",
         topic_url_fn=lambda t: f"topics/{t}/index.html",
     )
     return INDEX_TEMPLATE.replace("{{POST_LIST}}", post_list)
@@ -532,7 +541,7 @@ def update_home_newest_posts(posts: list):
     """Rewrite the newest-posts list on the homepage (which is otherwise hand-written)."""
     html = HOME_PAGE.read_text(encoding="utf-8")
     items = "".join(
-        f'\n                    <li><a href="blog/topics/{p.topic}/{p.slug}.html">{p.title}</a>'
+        f'\n                    <li><a href="blog/{p.short_slug}.html">{p.title}</a>'
         f' <time class="newest-post-date" datetime="{p.date.isoformat()}">{format_date(p.date)}</time></li>'
         for p in posts[:NEWEST_POSTS_COUNT]
     )
@@ -554,10 +563,10 @@ def render_topic_html(topic: str, posts: list) -> str:
         else:
             other_topics.append(f'<a href="../{t}/index.html">{TOPIC_LABELS[t]}</a>')
     topic_nav_links = "\n                    ".join(other_topics)
-    # Posts on a topic page live in the same folder as the topic index.
+    # Post pages live in blog/, two levels above the topic index.
     post_list = render_post_listing_entries(
         posts,
-        post_url_fn=lambda p: f"{p.slug}.html",
+        post_url_fn=lambda p: f"../../{p.short_slug}.html",
         topic_url_fn=lambda t: "index.html" if t == topic else f"../{t}/index.html",
     )
     return (
@@ -636,9 +645,10 @@ def format_posts():
 
 
 def cleanup_stale_outputs():
-    """Clear backwards-compat redirect stubs and old flat topic-listing files so they get regenerated cleanly.
+    """Clear post pages, redirect stubs and old flat topic-listing files so they get regenerated cleanly.
 
-    Anything in blog/ other than index.html is treated as a regenerable redirect stub.
+    Anything in blog/ other than index.html is a post page or a redirect stub, both regenerated.
+    Files in blog/topics/<topic>/ are left alone: old links may point at ones no post rebuilds.
     Anything in blog/topics/ at the file level (vs. a per-topic subdir) is a stale flat topic page.
     """
     if BLOG_DIR.exists():
@@ -650,13 +660,26 @@ def cleanup_stale_outputs():
             html.unlink()
 
 
-def render_redirect_stub(post: PostData) -> str:
-    new_url = f"topics/{post.topic}/{post.slug}.html"
+def render_redirect_stub(post: PostData, new_url: str) -> str:
+    """A page at an old URL that forwards to new_url (relative to it), keeping any #section."""
     return (
         REDIRECT_TEMPLATE
         .replace("{{POST_TITLE}}", post.title)
+        .replace("{{CANONICAL_URL}}", post_url(post))
         .replace("{{NEW_URL}}", new_url)
     )
+
+
+def check_short_slugs(posts: list):
+    """Two posts with the same name on different dates would be built to the same URL."""
+    seen = {}
+    for post in posts:
+        short = post.short_slug
+        if short == "index" or short in TOPICS or short == "topics":
+            sys.exit(f"Error: {post.slug}.md would be served at blog/{short}.html, which is reserved")
+        if short in seen:
+            sys.exit(f"Error: {seen[short]}.md and {post.slug}.md both map to blog/{short}.html; rename one")
+        seen[short] = post.slug
 
 
 def main():
@@ -675,10 +698,10 @@ def main():
     published_posts = [p for p in all_posts if p.slug in published_slugs]
     published_posts.sort(key=lambda p: p.date, reverse=True)
 
+    check_short_slugs(all_posts)
+
     for post in all_posts:
-        topic_dir = TOPICS_DIR / post.topic
-        topic_dir.mkdir(parents=True, exist_ok=True)
-        out_path = topic_dir / f"{post.slug}.html"
+        out_path = BLOG_DIR / f"{post.short_slug}.html"
         out_path.write_text(render_post_html(post, published_posts), encoding="utf-8")
         print(f"  Built: {out_path.relative_to(ROOT)}")
 
@@ -696,11 +719,15 @@ def main():
         topic_path.write_text(render_topic_html(topic, topic_posts), encoding="utf-8")
         print(f"  Built: {topic_path.relative_to(ROOT)} ({len(topic_posts)} post(s))")
 
-    # Backwards-compat redirect stubs at the previous URLs.
+    # Backwards-compat redirect stubs at the previous URLs: blog/<date-slug>.html (the
+    # original layout) and blog/topics/<topic>/<date-slug>.html (the layout before this one).
     for post in all_posts:
-        stub_path = BLOG_DIR / f"{post.slug}.html"
-        stub_path.write_text(render_redirect_stub(post), encoding="utf-8")
-        print(f"  Redirect: {stub_path.relative_to(ROOT)} -> topics/{post.topic}/{post.slug}.html")
+        stubs = [(TOPICS_DIR / post.topic / f"{post.slug}.html", f"../../{post.short_slug}.html")]
+        if post.slug != post.short_slug:  # an undated post's old flat URL is its new one
+            stubs.append((BLOG_DIR / f"{post.slug}.html", f"{post.short_slug}.html"))
+        for stub_path, new_url in stubs:
+            stub_path.write_text(render_redirect_stub(post, new_url), encoding="utf-8")
+            print(f"  Redirect: {stub_path.relative_to(ROOT)} -> blog/{post.short_slug}.html")
 
     build_feed(published_posts)
 

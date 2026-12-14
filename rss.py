@@ -36,12 +36,15 @@ def _build_xml(posts) -> str:
 
     items = []
     for post in posts:
-        url = f"{BASE_URL}/blog/topics/{post.topic}/{post.slug}.html"
+        url = f"{BASE_URL}/blog/{post.short_slug}.html"
+        # Feed readers identify items by guid, so it stays the post's original URL;
+        # changing it would make every post show up again as new.
+        guid = f"{BASE_URL}/blog/topics/{post.topic}/{post.slug}.html"
         items.append(
             f"    <item>\n"
             f"      <title>{_escape_xml(post.title)}</title>\n"
             f"      <link>{url}</link>\n"
-            f"      <guid isPermaLink=\"true\">{url}</guid>\n"
+            f"      <guid isPermaLink=\"false\">{guid}</guid>\n"
             f"      <pubDate>{_rfc822(post.date)}</pubDate>\n"
             f"      <description>{_cdata(post.description or post.title)}</description>\n"
             f"      <content:encoded>{_cdata(_strip_page_chrome(post.html_body))}</content:encoded>\n"

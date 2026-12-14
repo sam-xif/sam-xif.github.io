@@ -123,11 +123,11 @@ Babel:
 Our economy is the new Tower. And the latest tier of the tower is nearly
 complete, in the form of artificial intelligence. AI has the potential to
 manifest immense good, and this is the version of the future I hope to push for
-and will continue to argue for [in my writings](./2026-03-31-ai-stall.html).
-However, if additional tiers of the tower continue to be built, we may invite
-the wrath of God (perhaps in the form of the dreaded AI takeover…) who wants us
-to be proud *individuals* rather than conformers to the pursuit of a
-single-minded (and absent-minded) goal.
+and will continue to argue for [in my writings](ai-stall.html). However, if
+additional tiers of the tower continue to be built, we may invite the wrath of
+God (perhaps in the form of the dreaded AI takeover…) who wants us to be proud
+*individuals* rather than conformers to the pursuit of a single-minded (and
+absent-minded) goal.
 
 In the New Testament, Jesus also recognizes the perverseness of having money as
 the fabric of society. A classic example of this can be found in all four
