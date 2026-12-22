@@ -49,6 +49,8 @@ READ_MORE_SAME_TOPIC = 3
 HOME_PAGE = ROOT / "index.html"
 NEWEST_POSTS_COUNT = 5
 NEWEST_POSTS_RE = re.compile(r"(<!-- NEWEST_POSTS_START[^>]*-->)(.*?)(\n[ \t]*<!-- NEWEST_POSTS_END -->)", re.DOTALL)
+# Posts linked from the homepage's hand-written "Featured" section are left out of that list.
+FEATURED_RE = re.compile(r'<section id="featured">.*?</section>', re.DOTALL)
 
 # Custom visualizations in widgets/, keyed by the fenced-block language that triggers them.
 WIDGETS = {
@@ -68,8 +70,9 @@ POST_TEMPLATE = """\
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{POST_TITLE}} - Sam Xifaras</title>{{PREVIEW_META}}
     <link rel="stylesheet" href="../styles.css">
-    <link rel="preload" href="../fonts/playfair-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="../fonts/playfair-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../fonts/crimsontext-regular-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../fonts/crimsontext-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../fonts/crimsontext-bold-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../blog.css">
     <script src="../theme.js"></script>
     <script src="../anchors.js"></script>
@@ -128,8 +131,9 @@ INDEX_TEMPLATE = """\
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Blog - Sam Xifaras</title>
     <link rel="stylesheet" href="../styles.css">
-    <link rel="preload" href="../fonts/playfair-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="../fonts/playfair-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../fonts/crimsontext-regular-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../fonts/crimsontext-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../fonts/crimsontext-bold-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../blog.css">
     <script src="../theme.js"></script>
     <script src="../analytics.js"></script>
@@ -194,8 +198,9 @@ TOPIC_TEMPLATE = """\
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{TOPIC_LABEL}} - Sam Xifaras</title>
     <link rel="stylesheet" href="../../../styles.css">
-    <link rel="preload" href="../../../fonts/playfair-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="../../../fonts/playfair-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../../../fonts/crimsontext-regular-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../../../fonts/crimsontext-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../../../fonts/crimsontext-bold-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../../../blog.css">
     <script src="../../../theme.js"></script>
     <script src="../../../analytics.js"></script>
@@ -540,10 +545,13 @@ def render_index_html(posts: list) -> str:
 def update_home_newest_posts(posts: list):
     """Rewrite the newest-posts list on the homepage (which is otherwise hand-written)."""
     html = HOME_PAGE.read_text(encoding="utf-8")
+    featured = FEATURED_RE.search(html)
+    featured_slugs = set(re.findall(r'href="blog/([^"/]+)\.html"', featured.group(0))) if featured else set()
+    newest = [p for p in posts if p.short_slug not in featured_slugs][:NEWEST_POSTS_COUNT]
     items = "".join(
         f'\n                    <li><a href="blog/{p.short_slug}.html">{p.title}</a>'
         f' <time class="newest-post-date" datetime="{p.date.isoformat()}">{format_date(p.date)}</time></li>'
-        for p in posts[:NEWEST_POSTS_COUNT]
+        for p in newest
     )
     block = f"\n                <ul>{items}\n                </ul>"
     new_html, count = NEWEST_POSTS_RE.subn(lambda m: m.group(1) + block + m.group(3), html)

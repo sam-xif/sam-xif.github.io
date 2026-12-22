@@ -53,38 +53,66 @@ main {
     main {
         padding: 0;
     }
-    
-    #intro {
-        flex-direction: column;
-        text-align: center;
-    }
-    
-    #name {
-        margin-left: 0;
-        margin-top: 15px;
-    }
 }
 
 #intro {
     display: flex;
     align-items: center;
-    justify-content: space-evenly;
+    gap: 24px;
     margin-bottom: 20px;
 }
 
-#name {
-    margin-left: 10px;
-    margin-right: 10px;
+#photo {
+    flex: none;
 }
 
-.site-nav {
+#name {
+    flex: 1;
+    min-width: 0;
+}
+
+.bio {
+    margin: 6px 0 10px;
+}
+
+/* Rows of header links; they wrap between links on narrow screens */
+.link-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
     margin-top: 6px;
     font-size: 0.95em;
 }
 
-.site-nav-sep {
-    margin: 0 6px;
-    color: var(--text-muted);
+/* The container is half the window until 768px, so the header runs out of room for the
+   photo and text side by side well before the phone breakpoint. */
+@media screen and (max-width: 1000px) {
+    #intro {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+
+    #name {
+        flex: none;
+        width: 100%;
+    }
+
+    .link-row {
+        justify-content: center;
+    }
+}
+
+/* Phones: taller links, so they are easy to tap */
+@media screen and (max-width: 768px) {
+    .link-row {
+        gap: 0 20px;
+        margin-top: 0;
+    }
+
+    .link-row a {
+        padding: 8px 0;
+    }
 }
 
 #photo img {
@@ -92,16 +120,6 @@ main {
     border-radius: 50%;
     display: block;
     margin: 0;
-}
-
-#social-media ul {
-    list-style-type: none;
-    padding: 0;
-}
-
-#social-media li {
-    display: inline;
-    margin-right: 10px;
 }
 
 a {
@@ -131,11 +149,11 @@ a:hover {
 }
 
 
-#selected-links ul {
+#featured ul {
     padding-left: 1.2em;
 }
 
-#selected-links li {
+#featured li {
     margin-bottom: 8px;
 }
 
